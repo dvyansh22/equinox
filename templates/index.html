@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PHANTOM GRID Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+    <header>
+        <div class="title">
+            <h1>PHANTOM GRID</h1>
+            <p>Military deception dashboard for RF, thermal, and cyber phantom defense.</p>
+        </div>
+        <div class="controls">
+            <button id="btn-rf">Toggle RF Phantom</button>
+            <button id="btn-thermal">Toggle Thermal Mask</button>
+            <button id="btn-honeypot">Toggle Honeypot</button>
+            <button id="btn-event">Log Simulated Attack</button>
+        </div>
+    </header>
+
+    <main>
+        <section class="dashboard-cards">
+            <article class="card">
+                <h2>System State</h2>
+                <ul id="state-list"></ul>
+                <div class="event-log"><strong>Last event:</strong> <span id="last-event">None</span></div>
+            </article>
+            <article class="card">
+                <h2>Live RF Spectrum</h2>
+                <canvas id="rf-chart" width="720" height="240"></canvas>
+            </article>
+        </section>
+
+        <section class="dashboard-grid">
+            <article class="card map-card">
+                <h2>Operational Map</h2>
+                <div class="map" id="map"></div>
+            </article>
+
+            <article class="card thermal-card">
+                <h2>Thermal Feed</h2>
+                <div class="thermal-grid" id="thermal-grid"></div>
+            </article>
+
+            <article class="card log-card">
+                <h2>Honeypot Attack Log</h2>
+                <div id="honeypot-log"></div>
+            </article>
+        </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
