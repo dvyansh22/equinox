@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PHANTOM GRID</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="masthead">
+        <div class="brand-block panel">
+          <div class="eyebrow">Hardware-Backed Deception Console</div>
+          <h1>PHANTOM GRID</h1>
+          <p class="subtitle">Wide-screen operations dashboard for backend hardware telemetry, RF deception posture, and captured attacker sessions.</p>
+        </div>
+
+        <div class="status-block panel">
+          <div class="status-line">
+            <span id="systemMode" class="status-pill">Loading</span>
+            <span id="threatLevel" class="status-pill alert">Assessing threat</span>
+          </div>
+          <div class="meta-grid">
+            <article class="meta-card">
+              <span class="kicker">Uptime</span>
+              <strong id="uptime">00:00:00</strong>
+            </article>
+            <article class="meta-card">
+              <span class="kicker">Backend Source</span>
+              <strong id="systemSource">Awaiting backend</strong>
+            </article>
+            <article class="meta-card">
+              <span class="kicker">Device</span>
+              <strong id="systemDevice">Unknown</strong>
+            </article>
+            <article class="meta-card thermal-card">
+              <span class="kicker">Thermal Camera</span>
+              <div class="thermal-values">
+                <span id="thermalAmbient">AMB 0.0C</span>
+                <span id="thermalCore">CORE 0.0C</span>
+                <span id="thermalDecoy">DECOY 0.0C</span>
+              </div>
+              <strong id="thermalStatus" class="thermal-status">MASKED</strong>
+            </article>
+            <article class="meta-card">
+              <span class="kicker">Last Snapshot</span>
+              <strong id="lastSync">--:--:--</strong>
+            </article>
+          </div>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="hero-grid">
+          <article class="panel overview-panel">
+            <div class="panel-heading">
+              <span class="kicker">Overview</span>
+              <h2>Security Posture</h2>
+            </div>
+            <div class="overview-grid">
+              <div class="summary-chip">
+                <span>Zone State</span>
+                <strong id="shieldStatus">Stabilizing</strong>
+              </div>
+              <div class="summary-chip">
+                <span>Open Sessions</span>
+                <strong id="openSessions">0</strong>
+              </div>
+              <div class="summary-chip">
+                <span>EMF Zone</span>
+                <strong id="overviewEmfZone">Safe</strong>
+              </div>
+              <div class="summary-chip">
+                <span>Thermal State</span>
+                <strong id="overviewThermalState">Masked</strong>
+              </div>
+            </div>
+            <p id="shieldDetail" class="panel-copy">Waiting for backend snapshot.</p>
+          </article>
+
+          <article class="panel command-panel">
+            <div class="panel-heading">
+              <span class="kicker">Control</span>
+              <h2>Deception Control</h2>
+            </div>
+            <p class="panel-copy">Commands are sent to the backend hardware path. No demo injection is generated on the frontend.</p>
+            <div class="button-stack">
+              <button class="action-button primary" data-action="activate_grid">Enable Deception</button>
+              <button class="action-button danger" data-action="standby">Disable Deception</button>
+            </div>
+            <div id="toast" class="toast">Awaiting backend command state.</div>
+          </article>
+
+          <article class="panel emf-panel">
+            <div class="panel-heading">
+              <span class="kicker">Field Sensor</span>
+              <h2>Electromagnetic Detector</h2>
+            </div>
+            <div class="emf-shell">
+              <canvas id="emfGauge" width="420" height="240"></canvas>
+              <div class="emf-meta">
+                <strong id="emfValue">0.0 uT</strong>
+                <span id="emfZone" class="emf-zone safe">SAFE</span>
+                <span class="metric-foot">Backend field history</span>
+              </div>
+              <canvas id="emfSpark" width="420" height="90"></canvas>
+            </div>
+          </article>
+        </section>
+
+        <section class="signal-grid">
+          <article class="panel rf-panel">
+            <div class="panel-heading">
+              <span class="kicker">RTL-SDR</span>
+              <h2>RF Spectrum</h2>
+            </div>
+            <canvas id="rfCanvas" width="760" height="300"></canvas>
+            <div class="legend-row">
+              <span><i class="legend-chip decoy"></i> Phantom clusters</span>
+              <span><i class="legend-chip real"></i> Real signature</span>
+            </div>
+            <div id="ssidList" class="ssid-list"></div>
+          </article>
+
+          <article class="panel shield-panel">
+            <div class="panel-heading">
+              <span class="kicker">Territory Outline</span>
+              <h2>Terrain Shield Values</h2>
+            </div>
+            <div id="shieldValues" class="shield-values"></div>
+          </article>
+        </section>
+
+        <section class="analysis-grid">
+          <article class="panel log-panel">
+            <div class="panel-heading">
+              <span class="kicker">OpenCanary Feed</span>
+              <h2>Attack Spoof Log</h2>
+            </div>
+            <p class="panel-copy">Select any row to inspect the full credential attempts and command replay.</p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Time</th>
+                    <th>Source</th>
+                    <th>Protocol</th>
+                    <th>MAC</th>
+                    <th>Cred</th>
+                    <th>Cmd</th>
+                    <th>Lvl</th>
+                  </tr>
+                </thead>
+                <tbody id="attackLogBody"></tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="panel session-panel">
+            <div class="panel-heading">
+              <span class="kicker">Selected Log</span>
+              <h2>Attack Session Detail</h2>
+            </div>
+            <div class="session-meta">
+              <div>
+                <span class="session-label">Attacker</span>
+                <strong id="sessionTitle">Select a log row</strong>
+              </div>
+              <div>
+                <span class="session-label">Session Info</span>
+                <strong id="sessionMeta">Waiting for selection</strong>
+              </div>
+            </div>
+            <div class="detail-grid">
+              <div class="detail-block">
+                <span class="session-label">Credential Attempts</span>
+                <div id="credentialList" class="detail-list"></div>
+              </div>
+              <div class="detail-block">
+                <span class="session-label">Command Replay</span>
+                <div id="commandList" class="detail-list"></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel deception-panel">
+            <div class="panel-heading">
+              <span class="kicker">Module Status</span>
+              <h2>Deception State</h2>
+            </div>
+            <div id="deceptionList" class="deception-list"></div>
+          </article>
+
+          <article class="panel intel-panel">
+            <div class="panel-heading">
+              <span class="kicker">Mission Feed</span>
+              <h2>System Events</h2>
+            </div>
+            <div id="eventFeed" class="event-feed"></div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  </body>
+</html>
