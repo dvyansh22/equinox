@@ -1,30 +1,30 @@
 # PHANTOM GRID Dashboard
 
-A Flask dashboard for the PHANTOM GRID concept with a wide horizontal operations layout.
+A demo Flask dashboard for the PHANTOM GRID embedded systems hackathon project.
 
-## Data Source
+## Features
+- Toggle RF phantom, thermal masking, and honeypot deception
+- Live simulated RF spectrum graph
+- Thermal feed visualization
+- Operational map with real and phantom nodes
+- Honeypot attack log simulation
 
-The app no longer depends on generated frontend telemetry. It reads its dashboard payload from a backend snapshot source instead:
-
-- default snapshot path: `data/hardware_snapshot.json`
-- override path: `PHANTOM_GRID_SNAPSHOT_PATH`
-
-That means a hardware bridge, SDR process, MQTT consumer, or another backend agent can keep writing the same JSON shape to that file and the UI will render it directly.
-
-## Run
-
-```powershell
-python -m venv .venv
-.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-python app.py
-```
-
-Open `http://127.0.0.1:5000`.
+## Setup
+1. Create and activate a Python virtual environment.
+   ```powershell
+   python -m venv .venv
+   .\.venv\Scripts\Activate.ps1
+   ```
+2. Install dependencies.
+   ```powershell
+   pip install -r requirements.txt
+   ```
+3. Run the Flask app.
+   ```powershell
+   python app.py
+   ```
+4. Open `http://127.0.0.1:5000` in your browser.
 
 ## Notes
-
-- The dashboard polls `/api/status` for backend data.
-- Enable and disable actions are sent to the backend command endpoint.
-- Demo attack injection is disabled in hardware-backed mode.
-- Update `data/hardware_snapshot.json` or point `PHANTOM_GRID_SNAPSHOT_PATH` to your real hardware snapshot feed.
+- This demo uses simulated RF, thermal, and honeypot data.
+- Replace the API endpoints and MQTT control logic with your actual embedded system integration for a full PHANTOM GRID implementation.

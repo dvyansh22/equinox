@@ -4,86 +4,60 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>PHANTOM GRID</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+    <link rel="stylesheet" href="/static/style.css" />
   </head>
   <body>
     <div class="shell">
       <header class="masthead">
-        <div class="brand-block panel">
-          <div class="eyebrow">Hardware-Backed Deception Console</div>
+        <div class="panel brand-panel">
+          <div class="eyebrow">Embedded Deception Console</div>
           <h1>PHANTOM GRID</h1>
-          <p class="subtitle">Wide-screen operations dashboard for backend hardware telemetry, RF deception posture, and captured attacker sessions.</p>
+          <p class="subtitle">
+            Terrain-hardened perimeter security, backend-fed RF deception, hostile
+            telemetry capture, and thermal camera monitoring.
+          </p>
         </div>
 
-        <div class="status-block panel">
-          <div class="status-line">
-            <span id="systemMode" class="status-pill">Loading</span>
-            <span id="threatLevel" class="status-pill alert">Assessing threat</span>
+        <div class="header-stack">
+          <div class="badge-column">
+            <span id="modePill" class="status-pill ok">Loading system mode</span>
+            <span id="threatPill" class="status-pill warn">Loading threat level</span>
+            <span id="emfPill" class="status-pill danger">Loading EMF state</span>
           </div>
-          <div class="meta-grid">
-            <article class="meta-card">
-              <span class="kicker">Uptime</span>
-              <strong id="uptime">00:00:00</strong>
-            </article>
-            <article class="meta-card">
-              <span class="kicker">Backend Source</span>
-              <strong id="systemSource">Awaiting backend</strong>
-            </article>
-            <article class="meta-card">
-              <span class="kicker">Device</span>
-              <strong id="systemDevice">Unknown</strong>
-            </article>
-            <article class="meta-card thermal-card">
-              <span class="kicker">Thermal Camera</span>
-              <div class="thermal-values">
-                <span id="thermalAmbient">AMB 0.0C</span>
-                <span id="thermalCore">CORE 0.0C</span>
-                <span id="thermalDecoy">DECOY 0.0C</span>
-              </div>
-              <strong id="thermalStatus" class="thermal-status">MASKED</strong>
-            </article>
-            <article class="meta-card">
-              <span class="kicker">Last Snapshot</span>
-              <strong id="lastSync">--:--:--</strong>
-            </article>
+
+          <div class="panel meta-panel">
+            <div class="meta-grid">
+              <article class="meta-card">
+                <span class="kicker">Uptime</span>
+                <strong id="uptime">--:--:--</strong>
+              </article>
+              <article class="meta-card">
+                <span class="kicker">Backend Source</span>
+                <strong id="systemSource">Awaiting backend</strong>
+              </article>
+              <article class="meta-card">
+                <span class="kicker">Device</span>
+                <strong id="systemDevice">Unknown</strong>
+              </article>
+              <article class="meta-card">
+                <span class="kicker">Last Sync</span>
+                <strong id="lastSync">--:--:--</strong>
+              </article>
+            </div>
           </div>
         </div>
       </header>
 
       <main class="workspace">
         <section class="hero-grid">
-          <article class="panel overview-panel">
+          <article class="panel control-panel">
             <div class="panel-heading">
-              <span class="kicker">Overview</span>
-              <h2>Security Posture</h2>
-            </div>
-            <div class="overview-grid">
-              <div class="summary-chip">
-                <span>Zone State</span>
-                <strong id="shieldStatus">Stabilizing</strong>
-              </div>
-              <div class="summary-chip">
-                <span>Open Sessions</span>
-                <strong id="openSessions">0</strong>
-              </div>
-              <div class="summary-chip">
-                <span>EMF Zone</span>
-                <strong id="overviewEmfZone">Safe</strong>
-              </div>
-              <div class="summary-chip">
-                <span>Thermal State</span>
-                <strong id="overviewThermalState">Masked</strong>
-              </div>
-            </div>
-            <p id="shieldDetail" class="panel-copy">Waiting for backend snapshot.</p>
-          </article>
-
-          <article class="panel command-panel">
-            <div class="panel-heading">
-              <span class="kicker">Control</span>
+              <span class="kicker">Command</span>
               <h2>Deception Control</h2>
             </div>
-            <p class="panel-copy">Commands are sent to the backend hardware path. No demo injection is generated on the frontend.</p>
+            <p class="panel-copy">
+              Backend command channel only. The frontend does not generate telemetry.
+            </p>
             <div class="button-stack">
               <button class="action-button primary" data-action="activate_grid">Enable Deception</button>
               <button class="action-button danger" data-action="standby">Disable Deception</button>
@@ -91,24 +65,59 @@
             <div id="toast" class="toast">Awaiting backend command state.</div>
           </article>
 
+          <article class="panel metrics-panel">
+            <div class="panel-heading">
+              <span class="kicker">Mission Readout</span>
+              <h2>Live Metrics</h2>
+            </div>
+            <div class="metric-grid">
+              <article class="metric-card">
+                <span class="kicker">Grid Status</span>
+                <strong id="gridStatus" class="metric-value">--</strong>
+                <span id="gridDetail" class="metric-foot">Waiting for command channel.</span>
+              </article>
+              <article class="metric-card">
+                <span class="kicker">Open Sessions</span>
+                <strong id="openSessions" class="metric-value">0</strong>
+                <span class="metric-foot">Captured by honeypot backend</span>
+              </article>
+              <article class="metric-card">
+                <span class="kicker">RF Decoys</span>
+                <strong id="decoyCount" class="metric-value">0</strong>
+                <span class="metric-foot">Backend carrier identities</span>
+              </article>
+              <article class="metric-card">
+                <span class="kicker">Thermal Delta</span>
+                <strong id="thermalDelta" class="metric-value">0.0C</strong>
+                <span class="metric-foot">Decoy minus ambient</span>
+              </article>
+            </div>
+            <div class="saturation-block">
+              <div class="saturation-head">
+                <span class="kicker">Threat Saturation</span>
+                <strong id="threatSummary">Awaiting backend snapshot</strong>
+              </div>
+              <div class="meter">
+                <div id="threatMeter" class="meter-fill ok"></div>
+              </div>
+            </div>
+          </article>
+
           <article class="panel emf-panel">
             <div class="panel-heading">
-              <span class="kicker">Field Sensor</span>
-              <h2>Electromagnetic Detector</h2>
+              <span class="kicker">EMF Sensor Array</span>
+              <h2>Electromagnetic Field</h2>
             </div>
-            <div class="emf-shell">
-              <canvas id="emfGauge" width="420" height="240"></canvas>
-              <div class="emf-meta">
-                <strong id="emfValue">0.0 uT</strong>
-                <span id="emfZone" class="emf-zone safe">SAFE</span>
-                <span class="metric-foot">Backend field history</span>
-              </div>
-              <canvas id="emfSpark" width="420" height="90"></canvas>
+            <canvas id="emfGauge" width="420" height="220"></canvas>
+            <div class="emf-meta">
+              <strong id="emfValue">0.0 uT</strong>
+              <span id="emfZone" class="zone-pill safe">SAFE</span>
             </div>
+            <canvas id="emfHistory" width="420" height="92"></canvas>
           </article>
         </section>
 
-        <section class="signal-grid">
+        <section class="middle-grid">
           <article class="panel rf-panel">
             <div class="panel-heading">
               <span class="kicker">RTL-SDR</span>
@@ -116,18 +125,44 @@
             </div>
             <canvas id="rfCanvas" width="760" height="300"></canvas>
             <div class="legend-row">
-              <span><i class="legend-chip decoy"></i> Phantom clusters</span>
+              <span><i class="legend-chip decoy"></i> Phantom carriers</span>
               <span><i class="legend-chip real"></i> Real signature</span>
             </div>
             <div id="ssidList" class="ssid-list"></div>
           </article>
 
-          <article class="panel shield-panel">
+          <article class="panel thermal-panel">
             <div class="panel-heading">
-              <span class="kicker">Territory Outline</span>
-              <h2>Terrain Shield Values</h2>
+              <span class="kicker">MLX90640</span>
+              <h2>Thermal Camera Values</h2>
             </div>
-            <div id="shieldValues" class="shield-values"></div>
+            <div class="thermal-stack">
+              <div class="thermal-row">
+                <div class="thermal-copy">
+                  <span class="kicker">Ambient</span>
+                  <strong id="thermalAmbient">0.0C</strong>
+                </div>
+                <div class="thermal-bar"><div id="ambientFill" class="thermal-fill ambient"></div></div>
+              </div>
+              <div class="thermal-row">
+                <div class="thermal-copy">
+                  <span class="kicker">Core</span>
+                  <strong id="thermalCore">0.0C</strong>
+                </div>
+                <div class="thermal-bar"><div id="coreFill" class="thermal-fill core"></div></div>
+              </div>
+              <div class="thermal-row">
+                <div class="thermal-copy">
+                  <span class="kicker">Decoy</span>
+                  <strong id="thermalDecoy">0.0C</strong>
+                </div>
+                <div class="thermal-bar"><div id="decoyFill" class="thermal-fill decoy"></div></div>
+              </div>
+            </div>
+            <div class="thermal-status-box">
+              <span class="kicker">Thermal State</span>
+              <strong id="thermalStatus">MASKED</strong>
+            </div>
           </article>
         </section>
 
@@ -137,17 +172,14 @@
               <span class="kicker">OpenCanary Feed</span>
               <h2>Attack Spoof Log</h2>
             </div>
-            <p class="panel-copy">Select any row to inspect the full credential attempts and command replay.</p>
             <div class="table-wrap">
               <table>
                 <thead>
                   <tr>
                     <th>Time</th>
-                    <th>Source</th>
-                    <th>Protocol</th>
-                    <th>MAC</th>
-                    <th>Cred</th>
-                    <th>Cmd</th>
+                    <th>Src IP</th>
+                    <th>Spoof MAC</th>
+                    <th>Action</th>
                     <th>Lvl</th>
                   </tr>
                 </thead>
@@ -163,30 +195,30 @@
             </div>
             <div class="session-meta">
               <div>
-                <span class="session-label">Attacker</span>
+                <span class="kicker">Attacker</span>
                 <strong id="sessionTitle">Select a log row</strong>
               </div>
               <div>
-                <span class="session-label">Session Info</span>
+                <span class="kicker">Session Info</span>
                 <strong id="sessionMeta">Waiting for selection</strong>
               </div>
             </div>
             <div class="detail-grid">
               <div class="detail-block">
-                <span class="session-label">Credential Attempts</span>
+                <span class="kicker">Credential Attempts</span>
                 <div id="credentialList" class="detail-list"></div>
               </div>
               <div class="detail-block">
-                <span class="session-label">Command Replay</span>
+                <span class="kicker">Command Replay</span>
                 <div id="commandList" class="detail-list"></div>
               </div>
             </div>
           </article>
 
-          <article class="panel deception-panel">
+          <article class="panel modules-panel">
             <div class="panel-heading">
-              <span class="kicker">Module Status</span>
-              <h2>Deception State</h2>
+              <span class="kicker">Subsystems</span>
+              <h2>Module Status</h2>
             </div>
             <div id="deceptionList" class="deception-list"></div>
           </article>
@@ -202,6 +234,6 @@
       </main>
     </div>
 
-    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+    <script src="/static/app.js"></script>
   </body>
 </html>
